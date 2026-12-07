@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace "com.mlbb.skinshop"
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    flavorDimensions "app"
+    productFlavors {
+        customer {
+            dimension "app"
+            applicationId "com.mlbb.skinshop.customer"
+            resValue "string", "app_name", "MLBB Skin Shop"
+            buildConfigField "String", "SHOP_URL", "\"https://kk3839956-arch.github.io/Ml-skin-shop/customer.html\""
+        }
+        admin {
+            dimension "app"
+            applicationId "com.mlbb.skinshop.admin"
+            resValue "string", "app_name", "MLBB Shop Admin"
+            buildConfigField "String", "SHOP_URL", "\"https://kk3839956-arch.github.io/Ml-skin-shop/admin.html\""
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "androidx.core:core-ktx:1.12.0"
+}
